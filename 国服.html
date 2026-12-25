@@ -819,8 +819,8 @@ function paint(canvas,s){
    path(ga?[[0,0],[130,0],[107,h],[0,h]]:[[w,0],[w-130,0],[w-107,h],[w,h]],'#4486db99')
    const hi=v.manual&&r.highlight
    const rank=v.auto&&r.rank?Number(r.rank):Infinity
-   const edge=rank===1?'#f2a000':rank===2?'#8197b4':rank===3?'#bc7149':null
-   const area=rank===1?'#fff1c3':rank===2?'#ebf2fc':rank===3?'#fff0e2':hi?'#fff4d7':'#f3f8ff'
+   const topTen=rank>=2&&rank<=10;const edge=rank===1?'#f2a000':rank===2?'#8197b4':rank===3?'#bc7149':topTen?'#c8943f':null
+   const area=rank===1?'#fff1c3':rank===2?'#ebf2fc':rank===3?'#fff0e2':topTen?'#fff6df':hi?'#fff4d7':'#f3f8ff'
    const pts=ga?[[1,7],[117,7],[100,h-7],[1,h-7]]:[[w-1,7],[w-117,7],[w-100,h-7],[w-1,h-7]]
    path(pts,area,edge||(hi?gilt:'#d0e8ff'),edge||hi?3:1.3)
    const terrain=e.terrain.split('→'),dual=terrain.length>1&&v.terrain
@@ -844,7 +844,7 @@ function paint(canvas,s){
    const sc=score(e,r)
    const extra=[v.score&&sc.complete?digits(sc.sum):'',!ga&&v.knives&&r.knives?r.knives+'刀':''].filter(Boolean).join(' · ')
    const ry=extra?36:44
-   const color=rank===1?'#b57500':rank===2?'#5e718b':rank===3?'#a85c34':rank<=10?'#b47600':rank<=100?'#b38d43':rnk
+   const color=rank===1?'#b57500':rank===2?'#5e718b':rank===3?'#a85c34':topTen?'#b47600':rank>=11&&rank<=100?'#b38d43':rnk
    if(rank===1){
     c.save();c.shadowColor='#ffe26b';c.shadowBlur=8
     path([[nr-16,8],[nr-9,16],[nr-2,7],[nr+6,16],[nr+16,8],[nr+11,21],[nr-11,21]],'#ffd34d','#a65d00',1.5)
